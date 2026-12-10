@@ -183,7 +183,7 @@ class admin_controller
 								user_rank_eight = ' . $rank_egt . ',
 								user_rank_nine = ' . $rank_nin . ',
 								user_rank_ten = ' . $rank_ten . '
-							WHERE user_id = ' . $upd_user_id;
+							WHERE ' . $this->db->sql_in_set('user_id', array($upd_user_id));
 				$this->db->sql_query($upd_sql);
 
 				trigger_error($this->user->lang('ACP_MR_SAVED') . adm_back_link($this->u_action));
